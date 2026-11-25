@@ -24,6 +24,28 @@ PLAY_URL = ("https://play.google.com/store/apps/details?id=com.twopensmedia.orth
 APP_ID = "6783400246"
 PUBLISHED = "2026-09-30"
 
+# App Store custom product pages (approved in App Store Connect). Each page's App Store links open
+# the custom page that matches what the visitor is reading; everything else opens the main page.
+PPID_FASTING = "e02e4920-a7c0-427d-b21a-96798e5827f2"   # "Feasts & Fasting"
+PPID_NAMES = "3044b6af-c6de-44ce-8315-260b6bdf7f5d"     # "Name Days"
+PPID_GREEK = "5e86c399-a76b-4037-ada7-ab6455961c8b"     # "Greek Calendar" (Julian / Revised Julian)
+PPID_BY_GUIDE = {
+    "nativity-fast-calendar": PPID_FASTING, "orthodox-fasting-calendar": PPID_FASTING,
+    "orthodox-feast-days": PPID_FASTING, "orthodox-easter-date": PPID_FASTING,
+    "what-is-a-name-day": PPID_NAMES, "chronia-polla-name-day-wishes": PPID_NAMES,
+    "greek-name-day-today": PPID_NAMES, "old-calendar-vs-new-calendar": PPID_GREEK,
+}
+
+
+def ios_url(path):
+    """App Store link for a page: the matching custom product page, or the main page."""
+    ppid = None
+    if path.startswith("/guides/"):
+        ppid = PPID_BY_GUIDE.get(path.strip("/").split("/")[-1])
+    elif path.startswith("/name-days/"):
+        ppid = PPID_NAMES
+    return f"{IOS_URL}?ppid={ppid}" if ppid else IOS_URL
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TODAY = datetime.date.today()
 P = PREFIX
@@ -343,6 +365,8 @@ def page(path, title, desc, body, *, nav=None, ld=(), og_image=None, app_arg=Non
 </body>
 </html>
 """
+    if ios_url(path) != IOS_URL:
+        doc = doc.replace(f'href="{IOS_URL}"', f'href="{e(ios_url(path))}"')
     digest = hashlib.md5(doc.encode("utf-8")).hexdigest()
     prev = OLD_LASTMOD.get(url)
     modified = prev[1] if prev and prev[0] == digest else TODAY.isoformat()
