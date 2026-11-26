@@ -1067,6 +1067,7 @@ def build_data():
     json.dump(names, open(os.path.join(ROOT, "assets/names.json"), "w", encoding="utf-8"),
               ensure_ascii=False, separators=(",", ":"))
     build_app_names()
+    build_app_icons()
 
 
 def build_app_names():
@@ -1084,6 +1085,28 @@ def build_app_names():
                 app[key] = {"m": s["masc"], "f": s["fem"]}
     with open(os.path.join(ROOT, "assets/app-names.json"), "w", encoding="utf-8") as f:
         json.dump({"v": 1, "saints": app}, f, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+
+
+def build_app_icons():
+    """assets/app-icons.json: which icon picture each saint has, for the iOS and Android
+    apps (RemoteIcons.swift / RemoteIcons.kt, 1.0.25 and later), so a new or replaced
+    icon reaches the apps without an app update. Key = "M-D/slug" as in app-names.json,
+    img = file name under assets/icons/ (without .webp), h = first 10 hex digits of the
+    file's MD5. Each app ships a copy of this file taken at release time and downloads
+    only the pictures whose h differs from that copy. The apps ignore the file when "v"
+    is not 1, so change the format only together with both apps."""
+    app = {}
+    for m, d in ORDER:
+        for s in DAYS[(m, d)]:
+            ic = ICONS.get(s["slug"])
+            if not ic:
+                continue
+            path = os.path.join(ROOT, "assets/icons", ic["img"] + ".webp")
+            with open(path, "rb") as f:
+                digest = hashlib.md5(f.read()).hexdigest()[:10]
+            app[f"{m}-{d}/{s['slug']}"] = {"img": ic["img"], "h": digest}
+    with open(os.path.join(ROOT, "assets/app-icons.json"), "w", encoding="utf-8") as f:
+        json.dump({"v": 1, "icons": app}, f, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
 
 
 def build_sitemap():
