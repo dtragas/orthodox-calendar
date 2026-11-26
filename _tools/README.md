@@ -51,3 +51,12 @@ once a day (`RemoteNames.swift` / `RemoteNames.kt`). So a new spelling for an EX
 live in the apps a day or so after you push the rebuilt site, with no app update. The apps only
 add names from that file, never remove them. New saints still need an app update, and so does
 any name you want in the apps' built-in lists (run `apply_names.py --write` as above).
+
+`build.py` also writes `assets/app-icons.json` (saint → icon file + the start of its MD5), which
+the apps (1.0.25 and later) check about once a day (`RemoteIcons.swift` / `RemoteIcons.kt`). Each
+app ships a copy of that file taken at release time and downloads only the pictures that differ
+from its copy. So a new or replaced icon goes live in the apps a day or so after you push: add the
+picture to the iOS and Android trees as usual, run `prep_icons.py` (then check the Demetrios `src`
+in `icons.json` is still a URL), run `build.py`, push. At each app release, copy the current
+`assets/app-icons.json` to `OrthodoxCalendar/Services/bundled-icons.json` (iOS) and
+`app/src/main/res/raw/bundled_icons.json` (Android).
