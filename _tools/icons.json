@@ -233,7 +233,7 @@
 },
 "catherine-the-great-martyr": {
 "img": "catherine-the-great-martyr",
-"src": "https://commons.wikimedia.org/wiki/File:Greek_-_Saint_Catherine_of_Alexandria_with_Three_Scenes_from_Her_Life_-_Walters_372753.jpg"
+"src": "https://commons.wikimedia.org/wiki/File:Catherine_of_Alexandria_Philotheos_Skoufos.png"
 },
 "charalambos": {
 "img": "charalambos",
@@ -1162,6 +1162,10 @@
 "sts-cyrus-john-the-unmercenaries": {
 "img": "cyrus-and-john",
 "src": "https://commons.wikimedia.org/wiki/File:Cyrus_and_John_of_Alexandria_(Menologion_of_Basil_II).jpeg"
+},
+"stylianos-of-paphlagonia": {
+"img": "stylianos-of-paphlagonia",
+"src": "https://commons.wikimedia.org/wiki/File:16_Saint_Stylianos_Icon_from_Saint_Paraskevi_Church_in_Adam..jpg"
 },
 "symeon-stylites": {
 "img": "symeon-stylites",
